@@ -1,0 +1,4 @@
+INSERT INTO `avi_poker`.`casino_table` (`id`, `big_blind`, `max_players`, `name`, `small_blind`, `status`, `actionUuid`, `game_id`) VALUES ('1', '2', '6', 'Table 1', '1', 'ACTIVE', '84932c7a-0884-11eb-adc1-0242ac120002', '1');
+INSERT INTO `avi_poker`.`casino_table` (`id`, `big_blind`, `max_players`, `name`, `small_blind`, `status`, `actionUuid`, `game_id`) VALUES ('2', '10', '6', 'Table 2 ', '5', 'ACTIVE', 'a1302be8-0784-11eb-adc1-0242ac120002', '1');
+INSERT INTO `avi_poker`.`casino_table` (`id`, `big_blind`, `max_players`, `name`, `small_blind`, `status`, `actionUuid`, `game_id`) VALUES ('3', '2', '9', 'Table 3', '1', 'INACTIVE', 'b22d30ee-0884-11eb-adc1-0242ac120002', '2');
+INSERT INTO `avi_poker`.`casino_table` (`id`, `big_blind`, `max_players`, `name`, `small_blind`, `status`, `actionUuid`, `game_id`) VALUES ('4', '2', '6', 'Table 4', '1', 'INACTIVE', 'c205c602-0884-31eb-adc1-0242ac120002', '3');

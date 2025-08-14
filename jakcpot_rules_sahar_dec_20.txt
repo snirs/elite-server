@@ -1,0 +1,59 @@
+Jack pot: 
+
+Blind 1/2: 
+Min- 200 max 600 
+Without any min time only the range of the amount. 
+
+
+Blind 2/4: 
+Min 300 
+Max 800 
+
+Blind 3/6: 
+Min 400 
+Max 1000 
+
+Blind 5/10: 
+Min 500 
+Max 2000 
+
+Blind 10/20 : 
+
+Min 700
+Max 3000
+
+Blind 15/30: 
+Min 1000
+Max 4000 
+
+
+
+Blind 20/40: 
+Min 1000 
+Max 5000
+
+Blind 30/60: 
+
+Min 1500 
+Max 6000
+
+Blind 50/100: 
+
+Min 1500
+Max 7000
+
+Blind 100/200: 
+
+Min 2000 
+Max 10000
+
+
+
+
+Milan, 13:29SET SQL_SAFE_UPDATES = 0;
+UPDATE `avi_poker`.`casino_table` SET `jackpot_min` = '200', `jackpot_max` = '600' WHERE `big_blind` = '2' AND `small_blind` = '1' ;
+UPDATE `avi_poker`.`casino_table` SET `jackpot_min` = '300', `jackpot_max` = '800' WHERE `big_blind` = '4' AND `small_blind` = '2' ;
+UPDATE `avi_poker`.`casino_table` SET `jackpot_min` = '400', `jackpot_max` = '1000' WHERE `big_blind` = '6' AND `small_blind` = '3' ;
+UPDATE `avi_poker`.`casino_table` SET `jackpot_min` = '500', `jackpot_max` = '2000' WHERE `big_blind` = '10' AND `small_blind` = '5' ;
+UPDATE `avi_poker`.`casino_table` SET `jackpot_min` = '700', `jackpot_max` = '3000' WHERE `big_blind` = '20' AND `small_blind` = '10' ;
+UPDATE `avi_poker`.`casino_table` SET `jackpot_min` = '1000', `jackpot_max` = '4000' WHERE `big_blind` = '30' AND `small_blind` = '15' ;

@@ -1,0 +1,13 @@
+CREATE TABLE `casino_table` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `big_blind` int DEFAULT NULL,
+  `max_players` int DEFAULT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `small_blind` int DEFAULT NULL,
+  `status` varchar(255) DEFAULT NULL,
+  `actionUuid` varchar(255) DEFAULT NULL,
+  `game_id` bigint DEFAULT NULL,
+  PRIMARY KEY (`id`),
+ -- KEY `FKf4dv8a7xe799qm1wlsdiwws5j` (`game_id`),
+  -- CONSTRAINT `FKf4dv8a7xe799qm1wlsdiwws5j` FOREIGN KEY (`game_id`) REFERENCES `game` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

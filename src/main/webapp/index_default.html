@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test index </title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+</head>
+<body>
+    <div style ="text-align:center; max-width: 800px; margin: auto; background-color:#cccccc;  padding:20px; word-break: break-all; word-wrap: break-word; ">
+        <h1>Avi Poker</h1>
+        <p>
+            <strong>Status:</strong> <span id = "status"> Not logged in</span></br>
+            <strong>Username:</strong> <span id = "usernameLabel"></span></br>
+            <strong>Token:</strong> <span id = "token"></span></br>
+            <strong>Server response:</strong> <span style="color:red" id="response"></span></br>
+
+        </p>
+        <p>
+            <input type="button" onclick="testApi()" style="width:100px" value="Test API"/>
+        </p>
+        <h2>Login</h2>
+        <p>
+
+            <input id="username" class="" type="text" placeholder="username" value=""/></br>
+            <input id="password" class="" type="password" placeholder="username" value=""/></br>
+
+        </p>
+        <p>
+            <input type="button" onclick="login()" style="width:100px" value="Login"/>
+        </p>
+        <script>
+            var id_token = "";
+
+            function login() {
+
+                let username = document.getElementById("username").value;
+                let password = document.getElementById("password").value;
+                var user =  {
+                    username: username,
+                    password: password,
+                    rememberMe: true
+                }
+
+                console.log("login");
+                $.ajax({
+                    type: 'POST',
+                    headers: {
+                        'Content-Type':'application/json'
+                    },
+                    url:  'api/authenticate',
+                    context: this,
+                    data: JSON.stringify({ "username": username, "password" : password, "rememberMe": true }),
+                })
+                .done(function (data) {
+
+                     console.log(data);
+                     id_token = data.id_token;
+                     //setCookie("username", username, 365);
+                    // setCookie("id_token", id_token, 365);
+                     id_token = data.id_token;
+                     document.getElementById("usernameLabel").textContent = username;
+                     document.getElementById("token").textContent = data.id_token;
+                     document.getElementById("status").textContent = "Logged in";
+
+                })
+                .fail(function (error) {
+                    console.log('failed: ' + error);
+                    document.getElementById("status").textContent = "Authentication error";
+
+                });
+            }
+
+
+
+            function testApi(){
+                $.ajax({
+                    type: 'GET',
+                    headers: {
+                        'Content-Type':'application/json',
+                        'Authorization': 'Bearer ' + id_token
+                    },
+                    url:  '/api/test',
+
+                })
+                .done(function (data) {
+
+                    console.log(data);
+                    document.getElementById("response").textContent =data;
+
+                })
+                .fail (function(error) {
+                    document.getElementById("response").textContent = error.responseJSON.status + ' ' + error.responseJSON.error + ' ' + error.responseJSON.message;
+                })
+            }
+
+
+
+            function setCookie(name,value,days) {
+                var expires = "";
+                if (days) {
+                    var date = new Date();
+                    date.setTime(date.getTime() + (days*24*60*60*1000));
+                    expires = "; expires=" + date.toUTCString();
+                }
+                document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+            }
+
+        </script>
+    </div>
+</body>
+</html>

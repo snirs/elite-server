@@ -1,0 +1,13 @@
+package com.spear.avipoker.domain;
+
+public enum LoginErrorType {
+    INVALID_STRINGS,
+    INVALID_USERNAME,
+    INVALID_APP_SIGNATURE,
+    INVALID_PASSWORD,
+    INVALID_LOGIN_TYPE,
+    TIMEOUT,
+    ANOTHER_DEVICE,
+    SAME_IP_DIFF_USER,
+    UNHANDLED_EXCEPTION
+}

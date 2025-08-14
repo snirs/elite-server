@@ -1,0 +1,60 @@
+logging:
+    level:
+        ROOT: WARN
+        com.spear.avipoker: DEBUG
+        org.springframework.web.socket: WARN
+        org.springframework.messaging: WARN
+       # com.spear.avipoker.web.rest: TRACE
+
+server:
+    port: 5000
+
+  #  error:
+   #     include-stacktrace: never  #vazno, da ne saje stack trace ne UI
+spring:
+    profiles:
+        active: dev
+    jpa:
+        database-platform: org.hibernate.dialect.MySQL5InnoDBDialect
+       # database-platform: org.hibernate.dialect.MySQLDialect
+        hibernate.ddl-auto: none #update
+        generate-ddl: true
+        show-sql: false
+
+    datasource:
+        driverClassName: com.mysql.jdbc.Driver
+        url: jdbc:mysql://elite-poker-pro-1.cdxq3bquzsxl.eu-central-1.rds.amazonaws.com:3306/elite-poker-pro?useUnicode=true&characterEncoding=utf8&useSSL=false
+        username: admin
+        password: 76Rh#wedcty888
+
+application:
+    is-super-admin: false
+    appleMode: false
+    appleManagerLogin: appleManager
+    security:
+        authentication:
+            jwt:
+                #test: test
+                # This token must be encoded using Base64 and be at least 256 bits long (you can type `openssl rand -base64 64` on your command line to generate a 512 bits one)
+                # za prod ne radi base-64-secret: pStNPOnfaozvmkR6Ewgy9F6HaErAFNmgABZKNzs0yirLs17bTDqzB2kcydXt2uuNGNm8Ttm0EDGZKQKUEeHDDA==
+                #base-64-secret: ZmIzNzFkMTU4YWEwMWJiYmZhY2Y5ZjFlN2NlMTZmNjYyMGU5YzdjZGZmYmE3ZjEyYmUzMjlhNzEyNzdjNjQ1NDQ4NmI1OTQ5MWFkYTBiM2JkNGQwZTdmNGNkMGY3MzhkZTU2MjhlMDlhY2I2YjY1N2FiNWQ5YTlkYTMzODhhYTY=
+
+                # nova feb 2021
+                base-64-secret: Uu0e78Fboxt8a7X3mNZvLSXbRZeTktdIyClSGcniUyp5KxkAM69hdCU/CgdHG3oCPgbtW5H8WGiVqP6fMxtUWKFzevppuJM04pAlaK14KKj4Fv93UbqIzCm1EV32kAi90YDSD7A1is05qDtSukFRWhCNi5Z0epmhhhq7S0eoISI= #5tCQIP9RGk9lStwFEtbpd+p/ZU082xatYRAhbyLR2/H/zWSovAZ0uyt5DLhW4R+ofQPBvh3YQIOIfnZvzRqSJ8VIJ1cdHaH5p7jinajT5l8wXh6Uy51cS4ZWs8jieLAwquWaLZ2pPtTVUhyH2PUngTxqeUgCm1/L4sRBXBkYXtjJZKncXqOpknvv/Pbq+Z7ZbMYEoon1jrEr9fkH5jzdLM7UqANQUUxPlrW1Da2CCqkAs1nqnxu5HhLGzemefG8JXOX4Tp+xpiqkSAF267bhC0XL5f3cakz0cFi/J8QN1eEo4iK3Rnd8I1wxqQOSHMUtTnrw7nO6cxAZqbomQaOmAw==
+
+                # Token is valid 24 hours
+                token-validity-in-seconds: 86400
+                token-validity-in-seconds-for-remember-me: 86400
+    custom-http-encryption: true  #should be false only for Gatling testing, change manually in xor_crypt.js as well
+
+    check-http-request-hmac-signature: true  #should be false only for Gatling testing
+    # CORS is only enabled by default with the "dev" profile, so BrowserSync can access the API
+    cors:
+        allowed-origins: "*"
+        allowed-methods: "*"
+        allowed-headers: "*"
+        exposed-headers: "Authorization,Link,X-Total-Count"
+        allow-credentials: true
+        max-age: 1800
+project:
+    ignoreNullWsContainer: true

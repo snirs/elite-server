@@ -1,0 +1,34 @@
+-- Create new user sn01
+-- Password: sn01 (BCrypt hash)
+-- Role: ROLE_USER
+
+INSERT INTO `avi_poker`.`jhi_user` (
+    `id`, 
+    `login`, 
+    `first_name`, 
+    `last_name`, 
+    `email`, 
+    `country`, 
+    `uuid`, 
+    `password_hash`, 
+    `activated`, 
+    `lang_key`, 
+    `created_by`, 
+    `last_modified_by`
+) VALUES (
+    7, 
+    'sn01', 
+    'SN', 
+    '01', 
+    'sn01@spear.rs', 
+    'RS', 
+    'a1b2c3d4-e5f6-7890-abcd-ef1234567890', 
+    '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVEFDi', 
+    true, 
+    'en', 
+    'system', 
+    'system'
+);
+
+-- Assign ROLE_USER to sn01
+INSERT INTO `avi_poker`.`jhi_user_authority` (`user_id`, `authority_name`) VALUES (7, 'ROLE_USER');

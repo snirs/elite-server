@@ -1,0 +1,2 @@
+INSERT INTO `avi_poker`.`game` (`id`, `name`) VALUES ('2', 'Omaha');
+INSERT INTO `avi_poker`.`game` (`id`, `name`) VALUES ('3', 'Pineapple');

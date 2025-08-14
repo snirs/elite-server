@@ -1,0 +1,5 @@
+INSERT INTO `avi_poker`.`jhi_user_authority` (`user_id`, `authority_name`) VALUES ('2', 'ROLE_USER');
+INSERT INTO `avi_poker`.`jhi_user_authority` (`user_id`, `authority_name`) VALUES ('3', 'ROLE_USER');
+INSERT INTO `avi_poker`.`jhi_user_authority` (`user_id`, `authority_name`) VALUES ('4', 'ROLE_USER');
+INSERT INTO `avi_poker`.`jhi_user_authority` (`user_id`, `authority_name`) VALUES ('5', 'ROLE_USER');
+INSERT INTO `avi_poker`.`jhi_user_authority` (`user_id`, `authority_name`) VALUES ('6', 'ROLE_USER');
